@@ -1,0 +1,38 @@
+My Pi NAS Setup
+So I wanted to turn my Pi 3 into a NAS. I didn’t use the desktop version of Pi OS, just the Lite one, and mostly used SSH, but I did use a keyboard for some of the initial setup.
+First thing I did was boot it up and update everything:
+sudo apt update
+sudo apt upgrade -y
+
+Changed the default password because, duh, security. I also set a static IP so I could always SSH into it without hunting for the IP.
+SSH was already installed, but just in case I enabled it:
+sudo systemctl enable ssh
+sudo systemctl start ssh
+
+Then I connected from my laptop:
+ssh pi@<Pi_IP_address>
+
+Next, I installed Samba so I could share folders:
+sudo apt install samba samba-common-bin -y
+
+Made a folder to share:
+mkdir -p /home/pi/NAS
+
+Then I edited /etc/samba/smb.conf and added this at the bottom:
+[NAS]
+path = /home/pi/NAS
+writeable = yes
+create mask = 0777
+directory mask = 0777
+public = no
+
+Set a Samba password for my user:
+sudo smbpasswd -a pi
+
+Restarted Samba:
+sudo systemctl restart smbd
+
+After that, I could go on any computer on my network and access it with:
+\\<Pi_IP_address>\NAS
+
+And that’s basically it. I could read/write stuff like a normal NAS.

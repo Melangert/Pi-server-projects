@@ -1,0 +1,32 @@
+Jellyfin Media Server on Raspberry Pi 
+Preparing the Pi
+ I updated the Raspberry Pi OS packages just like before:
+
+ sudo apt update && sudo apt upgrade -y
+
+
+Installing Jellyfin
+ I followed the official Jellyfin guide for Debian-based systems:
+
+ sudo apt install apt-transport-https
+sudo apt update
+sudo apt install jellyfin -y
+
+
+Configuring the Media Library
+ After starting Jellyfin, I opened the web interface (usually http://<pi-ip>:8096) and added folders containing my media (movies, shows, music). I set metadata options and library names to keep things organized.
+
+
+Setting Up Access
+ I created a Jellyfin user account and tested local streaming on multiple devices. I also set up port forwarding (port 8096) so I could access my server remotely.
+
+
+Testing Playback
+ Playback worked smoothly for smaller files, though higher-resolution media sometimes stressed the Pi 3. I realized that while the Pi 3 is fine for casual use, heavy 1080p or 4K transcoding isn’t feasible without a more powerful device.
+
+
+Reflection
+ Jellyfin was a great hands-on project for learning about media servers, streaming, and remote access. It also helped me understand performance limits on lightweight hardware like the Pi 3.
+
+
+

@@ -1,0 +1,36 @@
+Minecraft Server on Raspberry Pi 3 – Step-by-Step Log
+Preparing the Pi
+ I started with a Raspberry Pi 3 running Raspberry Pi OS. I made sure it was connected to my local network and updated all packages using:
+
+ sudo apt update && sudo apt upgrade -y
+ I also made sure Java was installed since Minecraft servers require it:
+
+ sudo apt install openjdk-17-jdk -y
+
+
+Downloading the Server Software
+ I downloaded the Minecraft server .jar file (vanilla server) from the official Minecraft website. I placed it in a folder called minecraft-server on the Pi.
+
+
+Running the Server
+ I tried starting the server using:
+
+ java -Xms512M -Xmx1024M -jar server.jar nogui
+ The server started, generated files, and created the default world.
+
+
+Configuring the Server
+ I edited server.properties to allow online visibility and set other basic settings. I made sure server-ip was blank so the server could bind to the Pi’s IP dynamically.
+
+
+Port Forwarding & Public Access
+ I configured my router to forward port 25565 to the Pi’s local IP. After some testing, the server finally showed up on the Minecraft public server list. This was a big win—it meant external connections could see the server.
+
+
+Testing the Server
+ When I tried to join, the server couldn’t handle it. The Pi 3’s CPU and 1 GB of RAM weren’t enough for even a single player. The game would freeze or disconnect almost immediately. I realized that while the server could run in the background, actual gameplay was impossible without serious lag or crashes.
+
+
+Reflection
+ The Pi 3 can technically host a Minecraft server and even show up publicly, but performance is extremely limited. For a playable server, I’d need either a more lightweight server version (like Paper or Fabric with optimizations) or a stronger machine.
+

@@ -1,0 +1,72 @@
+Setting Up a Terraria Server on a Raspberry Pi 3
+Step 1: Installing the OS
+ I started by installing Raspberry Pi OS 32-bit Legacy Lite using the Raspberry Pi Imager. I chose this version because it is lightweight, which is important for a machine with limited RAM like the Pi 3. I used a 64 GB microSD card, which is more than enough to store the OS and server files. After writing the OS, I connected the Pi to a TV and keyboard for the initial setup, and wired it to my network via Ethernet to ensure reliable connectivity.
+Step 2: Updating the System and SSH Access
+ Once the Pi booted, I updated the system using:
+sudo apt update
+sudo apt upgrade -y
+
+Then I enabled SSH and connected from my laptop:
+ssh pi@<pi-ip>
+
+At this point, the TV and keyboard became mostly unnecessary since I could manage the Pi entirely from my laptop.
+Step 3: Installing Mono
+ The Terraria server is a .NET application, so Linux requires Mono to run it. I installed Mono with:
+sudo apt install mono-complete -y
+
+Then verified the installation:
+mono --version
+
+This confirmed that Mono was installed correctly and ready to run the server.
+Step 4: Downloading the Terraria Server
+ I created a folder for Terraria and downloaded the official server files:
+mkdir ~/terraria
+cd ~/terraria
+wget https://terraria.org/api/download/pc-dedicated-server/terraria-server-1430.zip
+
+I also installed unzip to extract the server files:
+sudo apt install unzip -y
+
+Step 5: Handling Unzip Issues
+ The unzip command failed initially. This could happen if:
+The package wasn’t installed properly,
+
+
+The file path was incorrect, or
+
+
+The zip file was corrupted.
+
+
+To fix this, I ensured unzip was installed and the file existed:
+ls ~/terraria
+
+If the file was missing, I re-downloaded it using wget. Then I unzipped the server:
+cd ~/terraria
+unzip terraria-server-1430.zip
+
+If unzip still failed, an alternative is using 7zip:
+sudo apt install p7zip-full -y
+7z x terraria-server-1430.zip
+
+Step 6: Running the Terraria Server
+ After extracting the files, the server was ready. I started it with Mono:
+mono --server --gc=sgen -O=all TerrariaServer.exe
+
+I followed the prompts to set world size, max players, and password. At this point, the server successfully ran on the Pi 3. While the Pi isn’t powerful enough for large worlds or many players, this setup worked as a proof of concept, demonstrating that even low-memory Pis can host small Terraria servers.
+Step 7: Reflections and Lessons Learned
+Using a lightweight OS and Mono is essential on a Pi 3 due to limited RAM and CPU.
+
+
+SSH management allows the Pi to run headless, so the keyboard and TV are only needed initially.
+
+
+Some software steps (like unzipping) can fail due to missing packages or corrupted downloads, but there are reliable workarounds like 7zip.
+
+
+While the Pi 3 can run a Terraria server, it has clear limits; large servers or multiple players are better handled by a more powerful machine.
+
+
+Overall, the project was 90% successful—the server ran, but the hardware limits mean it’s mostly useful for experimentation rather than full-scale hosting.
+
+

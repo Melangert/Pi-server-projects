@@ -1,0 +1,33 @@
+Web Server on Raspberry Pi 
+Preparing the Pi
+ I started with a Raspberry Pi running Raspberry Pi OS. I updated all packages using:
+
+ sudo apt update && sudo apt upgrade -y
+
+
+Installing the Web Server Software
+ I decided to use Apache for my web server. I installed it with:
+
+ sudo apt install apache2 -y
+ After installation, I verified it was running using:
+
+ sudo systemctl status apache2
+
+
+Configuring the Server
+ I placed my website files in the default web directory (/var/www/html). I made sure permissions were set correctly so the server could serve the files:
+
+ sudo chown -R www-data:www-data /var/www/html
+
+
+Testing Locally
+ I opened a browser on the Pi and navigated to http://localhost to make sure my website loaded correctly. Everything appeared as expected.
+
+
+Making It Public
+ I set up port forwarding on my router (port 80 → Pi’s local IP) so the server could be accessed from outside my network. I also tested accessing it from another device using my public IP.
+
+
+Reflection
+ The web server worked reliably, and I learned about basic server administration, permissions, and networking. It was a solid project to understand how web hosting works.
+
